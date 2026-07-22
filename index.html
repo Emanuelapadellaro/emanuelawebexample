@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emanuela &mdash; Mindful Movement Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --ink: #24211d;
+    --muted: #6b6459;
+    --accent: #7c8567;
+    --line: #ddd5c6;
+    --card: #ffffff;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .sans {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    mix-blend-mode: difference;
+  }
+
+  .logo {
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 640px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: brightness(0.82);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(20,17,12,0.75) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 6vw 8vw;
+    color: #fdfbf6;
+    max-width: 720px;
+  }
+
+  .hero-eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.78rem;
+    opacity: 0.85;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .hero p {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    max-width: 480px;
+    opacity: 0.92;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    right: 6vw;
+    z-index: 2;
+    color: #fdfbf6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    opacity: 0.7;
+  }
+
+  /* ---------- Section shared ---------- */
+  section {
+    padding: 130px 6vw;
+  }
+
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  /* ---------- About ---------- */
+  .about {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 6vw;
+    align-items: center;
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+
+  .about-img {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 2px;
+    border: 1px solid var(--line);
+  }
+
+  .about-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    font-size: 1.08rem;
+    margin-bottom: 20px;
+    max-width: 560px;
+  }
+
+  .about-quote {
+    margin-top: 32px;
+    padding-left: 22px;
+    border-left: 2px solid var(--accent);
+    font-style: italic;
+    color: var(--ink);
+    font-size: 1.15rem;
+  }
+
+  /* ---------- Values strip ---------- */
+  .values {
+    padding: 0 6vw 130px;
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    border-top: 1px solid var(--line);
+    padding-top: 70px;
+  }
+
+  .value h3 {
+    font-weight: 400;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+  }
+
+  .value span {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .value p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+
+  /* ---------- Contact ---------- */
+  .contact {
+    background: var(--ink);
+    color: #fdfbf6;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 720px;
+  }
+
+  .contact-img {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(0.9);
+  }
+
+  .contact-form-wrap {
+    padding: 110px 5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .contact-form-wrap .eyebrow { color: #b7bfa6; }
+
+  .contact-form-wrap h2 { color: #fdfbf6; }
+
+  .contact-form-wrap > p {
+    color: #cfc9bc;
+    max-width: 460px;
+    margin-bottom: 40px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: 460px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  label {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a8a196;
+  }
+
+  input, textarea {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #4a463d;
+    color: #fdfbf6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1rem;
+    padding: 10px 2px;
+    outline: none;
+  }
+
+  input:focus, textarea:focus { border-color: var(--accent); }
+
+  textarea { resize: vertical; min-height: 90px; }
+
+  button {
+    margin-top: 10px;
+    align-self: flex-start;
+    background: #fdfbf6;
+    color: var(--ink);
+    border: none;
+    padding: 15px 34px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: opacity 0.2s ease;
+  }
+
+  button:hover { opacity: 0.85; }
+
+  .direct-contact {
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid #4a463d;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.9rem;
+    color: #cfc9bc;
+  }
+
+  .direct-contact a {
+    color: #fdfbf6;
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: #a8a196;
+    text-align: center;
+    padding: 26px 6vw;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    border-top: 1px solid #3a362f;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    nav ul { gap: 20px; }
+    nav a { font-size: 0.72rem; }
+
+    .about {
+      grid-template-columns: 1fr;
+    }
+
+    .about-img { aspect-ratio: 4 / 3; }
+
+    .values {
+      grid-template-columns: 1fr;
+      gap: 34px;
+    }
+
+    .contact {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-img { min-height: 340px; }
+
+    .contact-form-wrap { padding: 70px 7vw; }
+
+    section { padding: 90px 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Emanuela</a>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="method.html">My Method</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="assets/img/hero.jpg" alt="Portrait of Emanuela">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mindful Movement &amp; Coaching</div>
+    <h1>Come back home to your body.</h1>
+    <p>One-on-one guidance in movement, breath, and presence &mdash; designed to help you feel steadier in your own skin.</p>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-img">
+    <img src="assets/img/about.jpg" alt="Emanuela stretching on a wooden deck surrounded by greenery">
+  </div>
+  <div class="about-text">
+    <div class="eyebrow">About</div>
+    <h2>A practice built on stillness and intention</h2>
+    <p>I work with people who want more than a workout &mdash; a real relationship with their own body. My approach blends breathwork, functional movement, and quiet reflection, drawn from years of practicing outdoors, close to nature, far from noise.</p>
+    <p>Every session is shaped around where you are right now, not where you think you should be. No performance, no comparison &mdash; just honest, grounded work.</p>
+    <div class="about-quote">"Movement isn't something you achieve. It's something you return to."</div>
+  </div>
+</section>
+
+<div class="values">
+  <div class="value">
+    <span>01</span>
+    <h3>Personalized sessions</h3>
+    <p>Every plan is built around your body, your pace, and what you actually need this season of life.</p>
+  </div>
+  <div class="value">
+    <span>02</span>
+    <h3>Breath &amp; body</h3>
+    <p>Movement work paired with breath practice to help you regulate, not just exercise.</p>
+  </div>
+  <div class="value">
+    <span>03</span>
+    <h3>Grounded, not rigid</h3>
+    <p>No dogma, no strict plans &mdash; just consistent, honest practice that adapts as you do.</p>
+  </div>
+</div>
+
+<section class="contact" id="contact">
+  <div class="contact-img">
+    <img src="assets/img/contact.jpg" alt="Two hands reaching for each other outdoors">
+  </div>
+  <div class="contact-form-wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Let's work together</h2>
+    <p>Have a question about sessions, availability, or where to start? Send a note &mdash; I read every message myself.</p>
+    <form>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell me a bit about what you're looking for..."></textarea>
+      </div>
+      <button type="submit">Send message</button>
+    </form>
+    <div class="direct-contact">
+      Prefer email? Reach out directly at <a href="mailto:emanuelacreativehub@gmail.com">emanuelacreativehub@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 Emanuela. All rights reserved.
+</footer>
+
+</body>
+</html>

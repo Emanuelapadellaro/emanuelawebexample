@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Method &mdash; Emanuela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --ink: #24211d;
+    --muted: #6b6459;
+    --accent: #7c8567;
+    --line: #ddd5c6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', 'Iowan Old Style', serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  .sans {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 6vw;
+    mix-blend-mode: difference;
+  }
+
+  .logo {
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 400;
+    text-decoration: none;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 36px;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 640px;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+  }
+
+  .hero img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: brightness(0.85);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0) 40%, rgba(20,17,12,0.75) 100%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 6vw 8vw;
+    color: #fdfbf6;
+    max-width: 720px;
+  }
+
+  .hero-eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.78rem;
+    opacity: 0.85;
+    margin-bottom: 18px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', 'Georgia', serif;
+    font-style: italic;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .hero p {
+    margin-top: 22px;
+    font-size: 1.1rem;
+    max-width: 480px;
+    opacity: 0.92;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    right: 6vw;
+    z-index: 2;
+    color: #fdfbf6;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+    opacity: 0.7;
+  }
+
+  /* ---------- Section shared ---------- */
+  section {
+    padding: 130px 6vw;
+  }
+
+  .eyebrow {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+
+  .intro {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: left;
+  }
+
+  .intro p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    max-width: 620px;
+  }
+
+  /* ---------- Method steps ---------- */
+  .steps {
+    padding: 0 6vw 130px;
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 60px 6vw;
+    border-top: 1px solid var(--line);
+    padding-top: 90px;
+  }
+
+  .step span {
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .step h3 {
+    font-weight: 400;
+    font-size: 1.4rem;
+    margin-bottom: 14px;
+  }
+
+  .step p {
+    color: var(--muted);
+    font-size: 1rem;
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    background: var(--ink);
+    color: #fdfbf6;
+    text-align: center;
+    padding: 130px 6vw;
+  }
+
+  .cta .eyebrow { color: #b7bfa6; }
+
+  .cta h2 { color: #fdfbf6; }
+
+  .cta p {
+    color: #cfc9bc;
+    max-width: 520px;
+    margin: 0 auto 36px;
+  }
+
+  .cta a.button {
+    display: inline-block;
+    background: #fdfbf6;
+    color: var(--ink);
+    text-decoration: none;
+    padding: 15px 34px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    transition: opacity 0.2s ease;
+  }
+
+  .cta a.button:hover { opacity: 0.85; }
+
+  /* ---------- Footer ---------- */
+  footer {
+    background: var(--ink);
+    color: #a8a196;
+    text-align: center;
+    padding: 26px 6vw;
+    font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    border-top: 1px solid #3a362f;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    nav ul { gap: 20px; }
+    nav a { font-size: 0.72rem; }
+
+    .steps {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    section { padding: 90px 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">Emanuela</a>
+  <nav>
+    <ul>
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="method.html">My Method</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <img src="assets/img/method-hero.jpg" alt="Close-up study of a flower, soft light and shadow">
+  <div class="hero-content">
+    <div class="hero-eyebrow">My Method</div>
+    <h1>Slow work, done with attention.</h1>
+    <p>A simple framework for how each session unfolds &mdash; from the first breath to the way you carry it after.</p>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section class="intro">
+  <div class="eyebrow">Philosophy</div>
+  <h2>Presence before performance</h2>
+  <p>My method isn't a program to complete &mdash; it's a way of paying attention. Each session follows the same quiet structure: arrive, breathe, move, notice. Nothing is forced, and nothing is rushed. The work is in showing up consistently, not in pushing harder.</p>
+</section>
+
+<div class="steps">
+  <div class="step">
+    <span>01 &mdash; Arrive</span>
+    <h3>Ground before you move</h3>
+    <p>We start still. A few minutes of breath and observation to notice where you actually are today, not where you expected to be.</p>
+  </div>
+  <div class="step">
+    <span>02 &mdash; Breathe</span>
+    <h3>Regulate the nervous system</h3>
+    <p>Breathwork sets the pace for everything that follows &mdash; it's how we shift from tension into a state where real movement is possible.</p>
+  </div>
+  <div class="step">
+    <span>03 &mdash; Move</span>
+    <h3>Functional, unhurried movement</h3>
+    <p>Simple, deliberate movement built around your body's current capacity &mdash; strength and mobility without strain or comparison.</p>
+  </div>
+  <div class="step">
+    <span>04 &mdash; Notice</span>
+    <h3>Reflect and integrate</h3>
+    <p>We close every session with a moment of quiet reflection, so what you practiced on the mat has a chance to stay with you.</p>
+  </div>
+</div>
+
+<section class="cta">
+  <div class="eyebrow">Ready to begin?</div>
+  <h2>Let's find your pace together</h2>
+  <p>If this approach resonates, I'd love to hear from you and talk through what a first session could look like.</p>
+  <a class="button" href="index.html#contact">Get in touch</a>
+</section>
+
+<footer>
+  &copy; 2026 Emanuela. All rights reserved.
+</footer>
+
+</body>
+</html>
